@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Hafalan Juz 30 + Koin & Karakter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --secondary: #f59e0b;
+            --secondary-dark: #d97706;
+            --bg: #f0fdf4;
+            --card: #ffffff;
+            --text: #1e293b;
+            --correct: #16a34a;
+            --wrong: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card);
+            width: 100%;
+            max-width: 680px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            padding: 28px;
+            text-align: center;
+        }
+
+        .top-wallet {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .coin-badge {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            padding: 7px 14px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .active-char-badge {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 7px 14px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #f1f5f9;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #ccfbf1;
+            color: var(--primary-dark);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .lives {
+            color: var(--wrong);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            color: var(--primary-dark);
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            margin-bottom: 22px;
+            font-size: 0.92rem;
+        }
+
+        .hero-avatar {
+            font-size: 4rem;
+            margin-bottom: 8px;
+        }
+
+        .mode-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(15, 118, 110, 0.25);
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.25);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--secondary-dark);
+        }
+
+        .btn-shop {
+            width: 100%;
+            background: #1e293b;
+            box-shadow: 0 4px 6px -1px rgba(30, 41, 59, 0.2);
+            margin-bottom: 14px;
+        }
+
+        .btn-shop:hover:not(:disabled) {
+            background: #0f172a;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #f0fdfa;
+        }
+
+        .question-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 22px 18px;
+            margin-bottom: 18px;
+        }
+
+        .surah-info {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            line-height: 2.2;
+            color: #0f172a;
+            direction: rtl;
+            margin: 8px 0;
+        }
+
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .audio-btn.playing {
+            background: #0284c7;
+            color: white;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 14px 18px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .option-btn.arabic-opt {
+            font-family: 'Amiri', serif;
+            font-size: 1.55rem;
+            direction: rtl;
+            line-height: 1.8;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f0fdfa;
+        }
+
+        .option-btn.correct {
+            background: #dcfce7 !important;
+            border-color: var(--correct) !important;
+            color: #14532d !important;
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            background: #fee2e2 !important;
+            border-color: var(--wrong) !important;
+            color: #7f1d1d !important;
+        }
+
+        .feedback {
+            margin-top: 16px;
+            font-weight: 600;
+            min-height: 24px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* TOKO KARAKTER */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .char-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .char-card.equipped {
+            border-color: var(--primary);
+            background: #f0fdfa;
+        }
+
+        .char-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .char-icon {
+            font-size: 2.3rem;
+        }
+
+        .char-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .char-desc {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        .char-action-btn {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .btn-buy {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-equip {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-equipped {
+            background: #dcfce7;
+            color: #166534;
+            cursor: default;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 540px) {
+            .mode-buttons, .shop-grid {
+                grid-template-columns: 1fr;
+            }
+            .arabic-text {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- WALLET / KOIN & KARAKTER AKTIF -->
+    <div class="top-wallet">
+        <span class="coin-badge" id="global-coins">🪙 0 Koin</span>
+        <span class="active-char-badge" id="global-character">🧒 Santri Cilik</span>
+    </div>
+
+    <!-- LAYAR MENU -->
+    <div id="start-screen">
+        <div class="hero-avatar" id="menu-avatar">🧒</div>
+        <h1>Hafalan Juz 30</h1>
+        <p class="subtitle">Jawab benar untuk dapat <strong>+15 koin</strong>, lalu buka karakter baru di toko!</p>
+
+        <div class="mode-buttons">
+            <button class="btn" onclick="startGame('sambung')">🔗 Sambung Ayat</button>
+            <button class="btn btn-secondary" onclick="startGame('tebak_surah')">🎧 Tebak Surah</button>
+        </div>
+
+        <button class="btn btn-shop" onclick="openShop()">🛍️ Toko Karakter</button>
+        <p style="font-size: 0.8rem; color: #94a3b8;">*Butuh koneksi internet untuk audio murottal.</p>
+    </div>
+
+    <!-- LAYAR TOKO KARAKTER -->
+    <div id="shop-screen" class="hidden">
+        <h1>Toko Karakter</h1>
+        <p class="subtitle">Kumpulkan koin dari hafalanmu untuk membuka karakter baru.</p>
+
+        <div class="shop-grid" id="shop-list"></div>
+
+        <button class="btn btn-outline" style="width: 100%;" onclick="closeShop()">⬅️ Kembali ke Menu</button>
+    </div>
+
+    <!-- LAYAR GAME -->
+    <div id="game-screen" class="hidden">
+        <div class="header-bar">
+            <span class="badge" id="score-display">Skor: 0</span>
+            <span class="badge" id="q-counter">Soal 1/10</span>
+            <span class="lives" id="lives-display">❤️❤️❤️</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="question-box">
+            <div class="surah-info" id="question-instruction">Dengarkan dan lanjutkan ayat berikut:</div>
+            <div class="arabic-text" id="arabic-question">...</div>
+            <button class="audio-btn" id="play-audio-btn" onclick="playCurrentAudio()">🔊 Putar Audio Ayat</button>
+        </div>
+
+        <div class="options-grid" id="options-container"></div>
+
+        <div class="feedback" id="feedback-text"></div>
+        <button class="btn hidden" id="next-btn" style="margin-top: 14px; width: 100%;" onclick="nextQuestion()">
+            Soal Berikutnya ➡️
+        </button>
+    </div>
+
+    <!-- LAYAR SELESAI -->
+    <div id="end-screen" class="hidden">
+        <div class="hero-avatar" id="end-avatar">🏆</div>
+        <h1 id="end-title">MasyaAllah, Selesai!</h1>
+        <p class="subtitle" id="end-message">Ringkasan permainan kamu:</p>
+        <div style="font-size: 2.2rem; font-weight: 700; color: var(--primary); margin: 10px 0;" id="final-score">0</div>
+        <p id="bonus-coin-info" style="color: #92400e; font-weight: 600; margin-bottom: 18px;"></p>
+
+        <div class="mode-buttons">
+            <button class="btn" onclick="resetToMenu()">🔄 Main Lagi</button>
+            <button class="btn btn-secondary" onclick="openShop()">🛍️ Beli Karakter</button>
+        </div>
+    </div>
+</div>
+
+<audio id="quran-audio"></audio>
+
+<script>
+    const STORAGE_KEY = 'juz30_game_save_v1';
+
+    const characters = [
+        { id: 'santri', name: 'Santri Cilik', icon: '🧒', price: 0, desc: 'Karakter awal penuh semangat' },
+        { id: 'hafiz', name: 'Hafiz Cilik', icon: '🧢', price: 60, desc: 'Rajin muroja\'ah setiap hari' },
+        { id: 'qari', name: 'Qari Muda', icon: '🎙️', price: 120, desc: 'Suara merdu membaca ayat' },
+        { id: 'ulama', name: 'Ulama Bijak', icon: '👳‍♂️', price: 200, desc: 'Penjaga ilmu & teladan' }
+    ];
+
+    const juzz30Data = [
+        { surah: "An-Naba' (78)", globalAyahId: 5673, arabic: "عَمَّ يَتَسَآءَلُونَ", nextArabic: "عَنِ ٱلنَّبَإِ ٱلْعَظِيمِ", wrongNext: ["ٱلَّذِى هُمْ فِيهِ مُخْتَلِفُونَ", "كَلَّا سَيَعْلَمُونَ", "أَلَمْ نَجْعَلِ ٱلْأَرْضَ مِهَٰدًا"] },
+        { surah: "An-Nazi'at (79)", globalAyahId: 5713, arabic: "وَٱلنَّٰزِعَٰتِ غَرْقًا", nextArabic: "وَٱلنَّٰشِطَٰتِ نَشْطًا", wrongNext: ["وَٱلسَّٰبِحَٰتِ سَبْحًا", "فَٱلسَّٰبِقَٰتِ سَبْقًا", "فَٱلْمُدَبِّرَٰتِ أَمْرًا"] },
+        { surah: "'Abasa (80)", globalAyahId: 5759, arabic: "عَبَسَ وَتَوَلَّىٰٓ", nextArabic: "أَن جَآءَهُ ٱلْأَعْمَىٰ", wrongNext: ["وَمَا يُدْرِيكَ لَعَلَّهُۥ يَزَّكَّىٰٓ", "أَوْ يَذَّكَّرُ فَتَنفَعَهُ ٱلذِّكْرَىٰٓ", "أَمَّا مَنِ ٱسْتَغْنَىٰ"] },
+        { surah: "At-Takwir (81)", globalAyahId: 5801, arabic: "إِذَا ٱلشَّمْسُ كُوِّرَتْ", nextArabic: "وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتْ", wrongNext: ["وَإِذَا ٱلْجِبَالُ سُيِّرَتْ", "وَإِذَا ٱلْعِشَارُ عُطِّلَتْ", "وَإِذَا ٱلْبِحَارُ سُجِّرَتْ"] },
+        { surah: "Al-Infitar (82)", globalAyahId: 5830, arabic: "إِذَا ٱلسَّمَآءُ ٱنفَطَرَتْ", nextArabic: "وَإِذَا ٱلْكَوَاكِبُ ٱنتَثَرَتْ", wrongNext: ["وَإِذَا ٱلْبِحَارُ فُجِّرَتْ", "وَإِذَا ٱلْقُبُورُ بُعْثِرَتْ", "عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ"] },
+        { surah: "Al-Buruj (85)", globalAyahId: 5910, arabic: "وَٱلسَّمَآءِ ذَاتِ ٱلْبُرُوجِ", nextArabic: "وَٱلْيَوْمِ ٱلْمَوْعُودِ", wrongNext: ["وَشَاهِدٍ وَمَشْهُودٍ", "قُتِلَ أَصْحَٰبُ ٱلْأُخْدُودِ", "ٱلنَّارِ ذَاتِ ٱلْوَقُودِ"] },
+        { surah: "At-Tariq (86)", globalAyahId: 5932, arabic: "وَٱلسَّمَآءِ وَٱلطَّارِقِ", nextArabic: "وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ", wrongNext: ["ٱلنَّجْمُ ٱلثَّاقِبُ", "إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ", "فَلْيَنظُرِ ٱلْإِنسَٰنُ مِمَّ خُلِقَ"] },
+        { surah: "Al-A'la (87)", globalAyahId: 5949, arabic: "سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى", nextArabic: "ٱلَّذِى خَلَقَ فَسَوَّىٰ", wrongNext: ["وَٱلَّذِى قَدَّرَ فَهَدَىٰ", "وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ", "فَجَعَلَهُۥ غُثَآءً أَحْوَىٰ"] },
+        { surah: "Al-Ghasyiyah (88)", globalAyahId: 5968, arabic: "هَلْ أَتَىٰكَ حَدِيثُ ٱلْغَٰشِيَةِ", nextArabic: "وُجُوهٌ يَوْمَئِذٍ خَٰشِعَةٌ", wrongNext: ["عَامِلَةٌ نَّاصِبَةٌ", "تَصْلَىٰ نَارًا حَامِيَةً", "تُسْقَىٰ مِنْ عَيْنٍ ءَانِيَةٍ"] },
+        { surah: "Al-Fajr (89)", globalAyahId: 5994, arabic: "وَٱلْفَجْرِ", nextArabic: "وَلَيَالٍ عَشْرٍ", wrongNext: ["وَٱلشَّفْعِ وَٱلْوَتْرِ", "وَٱلَّيْلِ إِذَا يَسْرِ", "هَلْ فِى ذَٰلِكَ قَسَمٌ لِّذِى حِجْرٍ"] },
+        { surah: "Ad-Duha (93)", globalAyahId: 6080, arabic: "وَٱلضُّحَىٰ", nextArabic: "وَٱلَّيْلِ إِذَا سَجَىٰ", wrongNext: ["مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ", "وَلَلْءَاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ", "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ"] },
+        { surah: "Al-Insyirah (94)", globalAyahId: 6091, arabic: "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ", nextArabic: "وَوَضَعْنَا عَنكَ وِزْرَكَ", wrongNext: ["ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ", "وَرَفَعْنَا لَكَ ذِكْرَكَ", "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا"] },
+        { surah: "At-Tin (95)", globalAyahId: 6099, arabic: "وَٱلتِّينِ وَٱلزَّيْتُونِ", nextArabic: "وَطُورِ سِينِينَ", wrongNext: ["وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ", "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ", "ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ"] },
+        { surah: "Al-'Alaq (96)", globalAyahId: 6107, arabic: "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ", nextArabic: "خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ", wrongNext: ["ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ", "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ", "عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ"] },
+        { surah: "Al-Qadr (97)", globalAyahId: 6126, arabic: "إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ", nextArabic: "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ", wrongNext: ["لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ", "تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا", "سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ"] }
+    ];
+
+    let saveData = loadSaveData();
+    let gameMode = 'sambung';
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let earnedInRound = 0;
+    let lives = 3;
+    const totalQuestions = 10;
+    const coinPerCorrect = 15;
+    const coinCompleteBonus = 30;
+
+    const audioPlayer = document.getElementById('quran-audio');
+    const playBtn = document.getElementById('play-audio-btn');
+
+    function loadSaveData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                return {
+                    coins: Number(parsed.coins) || 0,
+                    owned: Array.isArray(parsed.owned) && parsed.owned.length ? parsed.owned : ['santri'],
+                    equipped: parsed.equipped || 'santri'
+                };
+            }
+        } catch (e) {}
+        return { coins: 0, owned: ['santri'], equipped: 'santri' };
+    }
+
+    function persistSaveData() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+        } catch (e) {}
+    }
+
+    function getEquippedCharacter() {
+        return characters.find(c => c.id === saveData.equipped) || characters[0];
+    }
+
+    function updateWalletUI() {
+        const char = getEquippedCharacter();
+        document.getElementById('global-coins').textContent = `🪙 ${saveData.coins} Koin`;
+        document.getElementById('global-character').textContent = `${char.icon} ${char.name}`;
+        document.getElementById('menu-avatar').textContent = char.icon;
+    }
+
+    function addCoins(amount) {
+        saveData.coins += amount;
+        earnedInRound += amount;
+        persistSaveData();
+        updateWalletUI();
+    }
+
+    function openShop() {
+        audioPlayer.pause();
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('game-screen').classList.add('hidden');
+        document.getElementById('end-screen').classList.add('hidden');
+        document.getElementById('shop-screen').classList.remove('hidden');
+        renderShop();
+    }
+
+    function closeShop() {
+        document.getElementById('shop-screen').classList.add('hidden');
+        document.getElementById('start-screen').classList.remove('hidden');
+        updateWalletUI();
+    }
+
+    function renderShop() {
+        const shopList = document.getElementById('shop-list');
+        shopList.innerHTML = '';
+
+        characters.forEach(char => {
+            const isOwned = saveData.owned.includes(char.id);
+            const isEquipped = saveData.equipped === char.id;
+
+            const card = document.createElement('div');
+            card.className = `char-card ${isEquipped ? 'equipped' : ''}`;
+
+            let buttonHtml = '';
+            if (isEquipped) {
+                buttonHtml = `<button class="char-action-btn btn-equipped" disabled>✅ Sedang Dipakai</button>`;
+            } else if (isOwned) {
+                buttonHtml = `<button class="char-action-btn btn-equip" onclick="equipCharacter('${char.id}')">Pakai Karakter</button>`;
+            } else {
+                const canAfford = saveData.coins >= char.price;
+                buttonHtml = `<button class="char-action-btn btn-buy" ${canAfford ? '' : 'disabled'} onclick="buyCharacter('${char.id}')">
+                    🪙 Beli (${char.price} Koin)
+                </button>`;
+            }
+
+            card.innerHTML = `
+                <div class="char-top">
+                    <div class="char-icon">${char.icon}</div>
+                    <div>
+                        <div class="char-name">${char.name}</div>
+                        <div class="char-desc">${char.desc}</div>
+                    </div>
+                </div>
+                ${buttonHtml}
+            `;
+            shopList.appendChild(card);
+        });
+    }
+
+    function buyCharacter(charId) {
+        const char = characters.find(c => c.id === charId);
+        if (!char || saveData.owned.includes(charId)) return;
+        if (saveData.coins < char.price) return;
+
+        saveData.coins -= char.price;
+        saveData.owned.push(charId);
+        saveData.equipped = charId;
+        persistSaveData();
+        updateWalletUI();
+        renderShop();
+    }
+
+    function equipCharacter(charId) {
+        if (!saveData.owned.includes(charId)) return;
+        saveData.equipped = charId;
+        persistSaveData();
+        updateWalletUI();
+        renderShop();
+    }
+
+    function playSoundEffect(isCorrect) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            if (isCorrect) {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(200, ctx.currentTime);
+                osc.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.25);
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            }
+        } catch (e) {}
+    }
+
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function startGame(mode) {
+        gameMode = mode;
+        score = 0;
+        earnedInRound = 0;
+        lives = 3;
+        currentIndex = 0;
+        questions = shuffleArray(juzz30Data).slice(0, totalQuestions);
+
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('shop-screen').classList.add('hidden');
+        document.getElementById('end-screen').classList.add('hidden');
+        document.getElementById('game-screen').classList.remove('hidden');
+
+        updateStats();
+        loadQuestion();
+    }
+
+    function updateStats() {
+        document.getElementById('score-display').textContent = `Skor: ${score}`;
+        document.getElementById('q-counter').textContent = `Soal ${currentIndex + 1}/${totalQuestions}`;
+        document.getElementById('lives-display').textContent = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives);
+        document.getElementById('progress-fill').style.width = `${(currentIndex / totalQuestions) * 100}%`;
+    }
+
+    function loadQuestion() {
+        const currentQ = questions[currentIndex];
+        const instructionEl = document.getElementById('question-instruction');
+        const arabicEl = document.getElementById('arabic-question');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackEl = document.getElementById('feedback-text');
+        const nextBtn = document.getElementById('next-btn');
+
+        feedbackEl.textContent = '';
+        nextBtn.classList.add('hidden');
+        optionsContainer.innerHTML = '';
+
+        audioPlayer.src = `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${currentQ.globalAyahId}.mp3`;
+        playBtn.classList.remove('playing');
+        playBtn.innerHTML = '🔊 Putar Audio Ayat';
+
+        if (gameMode === 'sambung') {
+            instructionEl.textContent = `Surah ${currentQ.surah} • Pilih lanjutan ayat berikutnya:`;
+            arabicEl.textContent = currentQ.arabic;
+            arabicEl.style.fontSize = '2rem';
+
+            const options = shuffleArray([currentQ.nextArabic, ...currentQ.wrongNext]);
+            options.forEach(optText => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn arabic-opt';
+                btn.textContent = optText;
+                btn.onclick = () => checkAnswer(btn, optText === currentQ.nextArabic, currentQ.nextArabic);
+                optionsContainer.appendChild(btn);
+            });
+        } else {
+            instructionEl.textContent = 'Dengarkan audio ayat ini, lalu tebak nama surahnya:';
+            arabicEl.textContent = '🎧 (Dengarkan Audio Murottal)';
+            arabicEl.style.fontSize = '1.2rem';
+
+            const otherSurahs = shuffleArray(
+                juzz30Data.filter(item => item.surah !== currentQ.surah).map(item => item.surah)
+            ).slice(0, 3);
+
+            const options = shuffleArray([currentQ.surah, ...otherSurahs]);
+            options.forEach(surahName => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = `Surah ${surahName}`;
+                btn.onclick = () => checkAnswer(btn, surahName === currentQ.surah, `Surah ${currentQ.surah}`);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        playCurrentAudio();
+    }
+
+    function playCurrentAudio() {
+        audioPlayer.currentTime = 0;
+        audioPlayer.play().then(() => {
+            playBtn.classList.add('playing');
+            playBtn.innerHTML = '⏸️ Memutar Audio...';
+        }).catch(() => {
+            playBtn.innerHTML = '🔊 Klik untuk Putar Audio';
+        });
+    }
+
+    audioPlayer.onended = () => {
+        playBtn.classList.remove('playing');
+        playBtn.innerHTML = '🔊 Putar Ulang Audio';
+    };
+
+    function checkAnswer(selectedBtn, isCorrect, correctAnswerText) {
+        const allBtns = document.querySelectorAll('.option-btn');
+        const feedbackEl = document.getElementById('feedback-text');
+        const nextBtn = document.getElementById('next-btn');
+        const currentQ = questions[currentIndex];
+
+        allBtns.forEach(btn => {
+            btn.disabled = true;
+            if (btn.textContent === correctAnswerText) {
+                btn.classList.add('correct');
+            }
+        });
+
+        if (gameMode === 'tebak_surah') {
+            const arabicEl = document.getElementById('arabic-question');
+            arabicEl.textContent = currentQ.arabic;
+            arabicEl.style.fontSize = '2rem';
+        }
+
+        if (isCorrect) {
+            selectedBtn.classList.add('correct');
+            score += 10;
+            addCoins(coinPerCorrect);
+            feedbackEl.style.color = 'var(--correct)';
+            feedbackEl.textContent = `✅ Mumtaz! +10 poin & +${coinPerCorrect} koin`;
+            playSoundEffect(true);
+        } else {
+            selectedBtn.classList.add('wrong');
+            lives--;
+            feedbackEl.style.color = 'var(--wrong)';
+            feedbackEl.textContent = '❌ Kurang tepat! Perhatikan jawaban hijau.';
+            playSoundEffect(false);
+        }
+
+        updateStats();
+
+        if (lives <= 0) {
+            setTimeout(() => endGame(false), 1400);
+        } else {
+            nextBtn.classList.remove('hidden');
+        }
+    }
+
+    function nextQuestion() {
+        audioPlayer.pause();
+        currentIndex++;
+        if (currentIndex < totalQuestions) {
+            updateStats();
+            loadQuestion();
+        } else {
+            endGame(true);
+        }
+    }
+
+    function endGame(isCompleted) {
+        audioPlayer.pause();
+        document.getElementById('progress-fill').style.width = '100%';
+        document.getElementById('game-screen').classList.add('hidden');
+        document.getElementById('end-screen').classList.remove('hidden');
+
+        const char = getEquippedCharacter();
+        document.getElementById('end-avatar').textContent = char.icon;
+
+        let bonusText = `Koin didapat ronde ini: +${earnedInRound} koin`;
+        if (isCompleted) {
+            addCoins(coinCompleteBonus);
+            bonusText = `Koin didapat ronde ini: +${earnedInRound} koin (termasuk bonus selesai +${coinCompleteBonus} koin!)`;
+        }
+
+        document.getElementById('final-score').textContent = `${score} / ${totalQuestions * 10}`;
+        document.getElementById('bonus-coin-info').textContent = bonusText;
+    }
+
+    function resetToMenu() {
+        audioPlayer.pause();
+        document.getElementById('end-screen').classList.add('hidden');
+        document.getElementById('start-screen').classList.remove('hidden');
+        updateWalletUI();
+    }
+
+    updateWalletUI();
+</script>
+
+</body>
+</html>
